@@ -18,7 +18,7 @@ const experiences: ExperienceItem[] = [
     period: '2025 — Present',
     title: 'Co Founder',
     company: 'Epoclip',
-    companyUrl: 'https://www.epoclip.com',
+    companyUrl: 'https://epoclip.vercel.app/',
     description:
       'Epoclip is a browser utility (extension and webapp) that lets you save and revisit moments from YouTube videos.',
     technologies: ['JavaScript', 'TypeScript', 'Next.js'],
@@ -31,7 +31,7 @@ const experiences: ExperienceItem[] = [
     companyUrl: '#',
     description:
       'Build and maintain critical components used to construct the entire fullstack of all company works. ',
-    technologies: ['JavaScript', 'HTML & CSS',  'React', 'React Native'],
+    technologies: ['JavaScript', 'HTML & CSS', 'React', 'React Native'],
     links: [],
   },
   {
@@ -41,7 +41,7 @@ const experiences: ExperienceItem[] = [
     companyUrl: '#',
     description:
       'Created Leads and connected them with the Branding Agency',
-    technologies: ['Sales','Other'],
+    technologies: ['Sales', 'Other'],
     links: [],
   },
 ];

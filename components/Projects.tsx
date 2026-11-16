@@ -23,7 +23,7 @@ const projects = [
       'A web utility platform which helps to clip certain parts of the videos alone and share them. Web + Chrome Extension',
     technologies: ['Typescript', 'Next.js', 'HTML & CSS'],
     category: 'Web + Extension',
-    link: 'https://epoclip.com',
+    link: 'https://epoclip.vercel.app/',
     stats: 'Used by creators to share short highlights quickly',
   },
   {
@@ -41,7 +41,7 @@ const projects = [
       'Upload your Instagram data export to browse and download your media. Everything runs locally in your browser — your data never leaves your device.',
     technologies: ['Next.js', 'Tailwind CSS', 'Vibe Coding'],
     category: 'Privacy Utility',
-    link: 'https://epoclip.com/iaas',
+    link: 'https://epoclip.vercel.app/iaas',
     stats: 'Processes exported data locally in-browser',
   },
   {
