@@ -15,7 +15,7 @@ type ExperienceItem = {
 
 const experiences: ExperienceItem[] = [
   {
-    period: '2025 — Present',
+    period: '2025 — 2026',
     title: 'Co Founder',
     company: 'Epoclip',
     companyUrl: 'https://epoclip.vercel.app/',
