@@ -15,6 +15,21 @@ type ExperienceItem = {
 
 const experiences: ExperienceItem[] = [
   {
+    period: 'Jun — Sep 2026',
+    title: 'Software Developer / AI Developer Intern',
+    company: 'Ailutions',
+    companyUrl: 'https://ailutions.ai',
+    description:
+      'Completed a 3-month internship under mentor Suhail Abdulatif, working on software development and AI solutions.',
+    technologies: ['Software Development', 'AI Development'],
+    links: [
+      {
+        text: 'LinkedIn Post',
+        url: 'https://lnkd.in/p/gvmYBVbf',
+      },
+    ],
+  },
+  {
     period: '2025 — 2026',
     title: 'Co Founder',
     company: 'Epoclip',

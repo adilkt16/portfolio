@@ -1,5 +1,14 @@
 const projects = [
   {
+    title: 'Deepwell',
+    description:
+      'A digital wellbeing Chrome extension that hides Shorts, Reels, and endless feeds, prompts mindful pauses before distracting sites, and stores all data locally.',
+    technologies: ['Chrome Extension', 'Firebase'],
+    category: 'Browser Extension',
+    link: 'https://deepwellextension.web.app/',
+    stats: 'Removes endless feeds & adds mindful browsing pauses',
+  },
+  {
     title: 'Choice-O-Meter',
     description:
       'A private, quiet archive of your branching paths. Map, reflect upon, and honor the life choices that defined your history.',
