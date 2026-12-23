@@ -7,6 +7,7 @@ const navigationItems = [
   { name: 'About', href: '#about' },
   { name: 'Experience', href: '#experience' },
   { name: 'Projects', href: '#projects' },
+  { name: 'Writing', href: '#writing' },
 ];
 
 const socialLinks = [
@@ -27,7 +28,7 @@ export default function Sidebar() {
           }
         });
       },
-      { threshold: 0.5 }
+      { rootMargin: '-20% 0px -55% 0px', threshold: 0 }
     );
 
     const sections = document.querySelectorAll('section[id]');

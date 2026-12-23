@@ -31,6 +31,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-newsreader)', '"Iowan Old Style"', '"Palatino Linotype"', 'Georgia', 'serif'],
       },
       maxWidth: {
         '8xl': '88rem',

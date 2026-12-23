@@ -5,6 +5,50 @@
 @layer base {
   :root {
     --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-newsreader: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+
+    /* Nocturne Folio (default dark reading palette, matched to portfolio) */
+    --paper-bg: #05080d;
+    --paper-surface: #0b121c;
+    --paper-heading: #f0f6fc;
+    --paper-ink: #d4e2f0;
+    --paper-bold: #f4f9ff;
+    --paper-muted: #8ca5bf;
+    --paper-quiet: #6a84a0;
+    --paper-accent: #149bdd;
+    --paper-link: #64bce6;
+    --paper-italic: #e6c280;
+    --paper-rule: rgba(154, 180, 207, 0.16);
+    --paper-selection-bg: rgba(20, 155, 221, 0.28);
+    --paper-selection-ink: #f4f9ff;
+  }
+
+  /* Paper Folio (matching daylight reading mode for /writing/[slug]) */
+  html[data-writing-theme='light'] .writing-surface {
+    --paper-bg: #f6f4ef;
+    --paper-surface: #ece9e1;
+    --paper-heading: #141b22;
+    --paper-ink: #242d36;
+    --paper-bold: #10161c;
+    --paper-muted: #526272;
+    --paper-quiet: #5e6e7f;
+    --paper-accent: #0e6c9a;
+    --paper-link: #0c5f88;
+    --paper-italic: #0c5f88;
+    --paper-rule: rgba(20, 27, 34, 0.14);
+    --paper-selection-bg: rgba(14, 108, 154, 0.18);
+    --paper-selection-ink: #10161c;
+    background-image:
+      radial-gradient(rgba(20, 27, 34, 0.022) 1px, transparent 0),
+      radial-gradient(rgba(14, 108, 154, 0.012) 1px, transparent 0);
+    background-size: 28px 28px, 43px 43px;
+    background-position: 0 0, 14px 19px;
+  }
+
+  /* Keep overscroll canvas matched when reading in light paper mode; home stays dark */
+  html[data-writing-theme='light'] body:has(.writing-surface) {
+    background-color: #f6f4ef;
+    color: #242d36;
   }
 
   body {
@@ -29,4 +73,192 @@
     @apply transition-all duration-300 hover:bg-background-light hover:shadow-lg;
   }
 
+  .writing-surface {
+    background-color: var(--paper-bg);
+    color: var(--paper-ink);
+    transition: background-color 280ms ease, color 280ms ease;
+  }
+
+  .writing-surface ::selection {
+    background-color: var(--paper-selection-bg);
+    color: var(--paper-selection-ink);
+  }
+
+  .essay-prose {
+    font-family: var(--font-newsreader), 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    font-optical-sizing: auto;
+    font-size: 1.0625rem;
+    line-height: 1.78;
+    color: var(--paper-ink);
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 640px) {
+    .essay-prose {
+      font-size: 1.125rem;
+      line-height: 1.8;
+    }
+  }
+
+  .essay-prose p + p {
+    margin-top: 1.35em;
+  }
+
+  .essay-prose strong {
+    font-weight: 600;
+    color: var(--paper-bold);
+  }
+
+  .essay-prose em {
+    font-style: italic;
+    color: var(--paper-italic);
+    transition: color 280ms ease;
+  }
+
+  .essay-prose a em {
+    color: inherit;
+  }
+
+  .essay-prose h2 {
+    font-family: var(--font-newsreader), Georgia, serif;
+    font-size: 1.45rem;
+    font-weight: 500;
+    line-height: 1.26;
+    letter-spacing: -0.015em;
+    color: var(--paper-heading);
+    margin-top: 2.35em;
+    margin-bottom: 0.65em;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 640px) {
+    .essay-prose h2 {
+      font-size: 1.625rem;
+    }
+  }
+
+  .essay-prose h3 {
+    font-family: var(--font-inter), system-ui, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.5;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--paper-quiet);
+    margin-top: 2.15em;
+    margin-bottom: 0.75em;
+  }
+
+  .essay-prose h4 {
+    font-family: var(--font-newsreader), Georgia, serif;
+    font-size: 1.125rem;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--paper-heading);
+    margin-top: 1.75em;
+    margin-bottom: 0.5em;
+  }
+
+  .essay-prose blockquote {
+    margin: 2em 0;
+    padding: 0.15rem 0 0.15rem 1.35rem;
+    border-left: 1.5px solid var(--paper-accent);
+    font-style: italic;
+    font-size: 1.12em;
+    line-height: 1.68;
+    color: var(--paper-heading);
+  }
+
+  .essay-prose blockquote p + p {
+    margin-top: 0.9em;
+  }
+
+  /* Classic typographic rule: italic inside italic renders roman */
+  .essay-prose blockquote em {
+    font-style: normal;
+  }
+
+  .essay-prose blockquote footer {
+    margin-top: 0.75rem;
+    font-family: var(--font-inter), system-ui, sans-serif;
+    font-style: normal;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--paper-quiet);
+  }
+
+  .essay-prose ul,
+  .essay-prose ol {
+    margin: 1.35em 0;
+    padding-left: 1.4em;
+  }
+
+  .essay-prose ul {
+    list-style-type: disc;
+  }
+
+  .essay-prose ol {
+    list-style-type: decimal;
+  }
+
+  .essay-prose li + li {
+    margin-top: 0.45em;
+  }
+
+  .essay-prose li::marker {
+    color: var(--paper-quiet);
+  }
+
+  .essay-prose a {
+    color: var(--paper-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--paper-rule);
+    transition: color 180ms ease, text-decoration-color 180ms ease;
+  }
+
+  .essay-prose a:hover {
+    text-decoration-color: var(--paper-accent);
+  }
+
+  .essay-prose code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.86em;
+    background-color: var(--paper-surface);
+    color: var(--paper-heading);
+    padding: 0.12em 0.35em;
+    border-radius: 3px;
+  }
+
+  .essay-dinkus {
+    margin: 2.5rem 0;
+    text-align: center;
+    font-family: var(--font-newsreader), Georgia, serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.55em;
+    color: var(--paper-quiet);
+    user-select: none;
+  }
+
+  .theme-toggle-to-dark {
+    display: none;
+  }
+
+  html[data-writing-theme='light'] .theme-toggle-to-light {
+    display: none;
+  }
+
+  html[data-writing-theme='light'] .theme-toggle-to-dark {
+    display: inline-flex;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .writing-surface,
+    .essay-prose em {
+      transition: none;
+    }
+  }
 }

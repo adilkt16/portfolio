@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Inter, Newsreader } from 'next/font/google';
 import './globals.css';
 
 const inter = Inter({
@@ -7,6 +7,15 @@ const inter = Inter({
   variable: '--font-inter',
   display: 'swap',
 });
+
+const newsreader = Newsreader({
+  subsets: ['latin'],
+  style: ['normal', 'italic'],
+  variable: '--font-newsreader',
+  display: 'swap',
+});
+
+const writingThemeInitScript = `(function(){try{var t=localStorage.getItem('writing-theme');document.documentElement.dataset.writingTheme=(t==='light'||t==='dark')?t:'dark';}catch(e){document.documentElement.dataset.writingTheme='dark';}})();`;
 
 export const metadata: Metadata = {
   title: 'Portfolio | Generalist | ADIL K T',
@@ -19,7 +28,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${inter.variable} ${newsreader.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: writingThemeInitScript }} />
+      </head>
       <body className="leading-relaxed">
         <a
           href="#content"
